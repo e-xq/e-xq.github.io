@@ -1405,7 +1405,9 @@
       background: var(--md-surface-container); line-height: 0;
     }
     .epk-video video {
-      display: block; width: 100%; height: auto;
+      display: block; width: 100%;
+      aspect-ratio: var(--ar, 16 / 9);
+      object-fit: contain;
       background: #000;
       border-radius: 22px;
     }

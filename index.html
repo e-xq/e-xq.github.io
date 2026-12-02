@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#669df6">
   <title>XuanQian 的网站</title>
   <script>history.scrollRestoration = 'manual';</script>
-  <script>document.documentElement.setAttribute('data-skin', (new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin')) === 'md3' ? 'md3' : 'ios27');</script>
+  <script>document.documentElement.setAttribute('data-skin', (new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin')) === 'ios27' ? 'ios27' : 'md3');</script>
   <link rel="icon" type="image/webp" href="https://fastly.jsdelivr.net/gh/e-xq/e-xq.github.io@main/right_icon_6f50e56a_inverted.webp">
   <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://cn-sy1.rains3.com" crossorigin>
@@ -149,13 +149,13 @@
   </div>
   <div class="theme-menu-group">
     <div class="theme-menu-label">主题</div>
-    <div class="segmented" id="segSkin" role="radiogroup" aria-label="主题" style="--seg-n:2;--seg-i:1">
+    <div class="segmented" id="segSkin" role="radiogroup" aria-label="主题" style="--seg-n:2;--seg-i:0">
       <span class="segmented-ind"></span>
-      <button class="u-btn segmented-item" role="radio" aria-checked="false" data-value="md3" onclick="setSkin('md3')">
+      <button class="u-btn segmented-item is-selected" role="radio" aria-checked="true" data-value="md3" onclick="setSkin('md3')">
         <span class="material-icons-round segmented-check">check</span>
         <span class="segmented-text">MD3</span>
       </button>
-      <button class="u-btn segmented-item is-selected" role="radio" aria-checked="true" data-value="ios27" onclick="setSkin('ios27')">
+      <button class="u-btn segmented-item" role="radio" aria-checked="false" data-value="ios27" onclick="setSkin('ios27')">
         <span class="material-icons-round segmented-check">check</span>
         <span class="segmented-text">iOS 27</span>
       </button>
