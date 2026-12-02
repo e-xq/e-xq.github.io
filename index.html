@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta name="description" content="XuanQian的个人网站">
+  <meta name="theme-color" content="#669df6">
+  <title>XuanQian 的网站</title>
+  <script>history.scrollRestoration = 'manual';</script>
+  <script>document.documentElement.setAttribute('data-skin', (new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin')) === 'ios27' ? 'ios27' : 'md3');</script>
+  <link rel="icon" type="image/webp" href="https://fastly.jsdelivr.net/gh/e-xq/e-xq.github.io@main/right_icon_6f50e56a_inverted.webp">
+  <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cn-sy1.rains3.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.github.com">
+  <link rel="preload" href="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/U5Font_Round_7744b500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="prefetch" href="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/notice_panel_res/gui2/background/notice/img_bg.png" as="image">
+  <link rel="prefetch" href="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/notice_panel_res/gui2/background/notice/img_bg_mask.png" as="image">
+  <link rel="prefetch" href="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/notice_panel_res/gui2/common/btn_close_1.png" as="image">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/skin.css">
+</head>
+<body>
+<noscript>
+  <style> body { font-family: sans-serif; background: #fffbfe; color: #1b1b1f; } .hero { padding: 40px 20px; text-align: center; } .section { padding: 32px 16px; max-width: 800px; margin: 0 auto; } .filled-button { background: #669df6; color: #fff; padding: 12px 24px; border-radius: 24px; display: inline-block; text-decoration: none; } footer { text-align: center; padding: 24px; border-top: 1px solid #c4c6cf; } </style>
+</noscript>
+
+<video class="bg-video" autoplay loop muted playsinline preload="auto" aria-hidden="true">
+  <source src="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/login.mp4" type="video/mp4">
+</video>
+<script>(function() { var v=document.querySelector('.bg-video'); if(v) v.addEventListener('timeupdate',function(){if(this.duration-this.currentTime<.08)this.currentTime=0;}); })();</script>
+
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <img class="drawer-avatar" src="https://fastly.jsdelivr.net/gh/e-xq/e-xq.github.io@main/8yspqt5zfm-300x300.webp" alt="XuanQian">
+    <div class="drawer-info">
+      <div class="drawer-name">XuanQian</div>
+      <div class="drawer-sub">蛋仔派对爱好者 / 工具开发者</div>
+    </div>
+  </div>
+  <nav class="drawer-nav">
+    <div class="drawer-section-title">页面导航</div>
+    <div class="u-btn drawer-item ripple-host" onclick="window.scrollTo({top:0,behavior:'smooth'}); closeDrawer();">
+      <span class="material-icons-round icon">home</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">主页</div><div class="drawer-item-sub">个人介绍</div></div>
+    </div>
+    <div class="u-btn drawer-item ripple-host" onclick="scrollToSection('unpacker-section')">
+      <span class="material-icons-round icon">folder_zip</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">解包脚本</div><div class="drawer-item-sub">NPK / PPK 解包</div></div>
+    </div>
+    <div class="u-btn drawer-item ripple-host" onclick="scrollToSection('auto-unpacker-section')">
+      <span class="material-icons-round icon">description</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">自动解包</div><div class="drawer-item-sub">编辑器自动解包</div></div>
+    </div>
+    <div class="u-btn drawer-item ripple-host" onclick="scrollToSection('audio-renamer-section')">
+      <span class="material-icons-round icon">audio_file</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">音频重命名</div><div class="drawer-item-sub">BNK/WEM 批量重命名</div></div>
+    </div>
+    <div class="drawer-divider"></div>
+    <div class="drawer-section-title">工具</div>
+    <a class="u-btn drawer-item ripple-host" href="https://e-xq.github.io/ef" target="_blank">
+      <span class="material-icons-round icon">explore</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">蛋仔资源获取器</div><div class="drawer-item-sub">在线获取游戏资源</div></div>
+      <span class="material-icons-round drawer-item-icon-end">open_in_new</span>
+    </a>
+    <a class="u-btn drawer-item ripple-host" href="https://e-xq.github.io/crv" target="_blank">
+      <span class="material-icons-round icon">sports_esports</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">超燃回放查看器</div><div class="drawer-item-sub">查看战斗回放数据</div></div>
+      <span class="material-icons-round drawer-item-icon-end">open_in_new</span>
+    </a>
+    <a class="u-btn drawer-item ripple-host" href="https://e-xq.github.io/gzc" target="_blank">
+      <span class="material-icons-round icon">toll</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">纪念币管理</div><div class="drawer-item-sub">管理纪念币收藏数据</div></div>
+      <span class="material-icons-round drawer-item-icon-end">open_in_new</span>
+    </a>
+    <a class="u-btn drawer-item ripple-host" href="https://e-xq.github.io/xqm" target="_blank">
+      <span class="material-icons-round icon">music_note</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">XQ Music</div><div class="drawer-item-sub">悬铅的在线蛋仔音乐播放器</div></div>
+      <span class="material-icons-round drawer-item-icon-end">open_in_new</span>
+    </a>
+    <div class="u-btn drawer-item ripple-host" onclick="openGameNotice()">
+      <span class="material-icons-round icon">campaign</span>
+      <div class="drawer-item-text"><div class="drawer-item-title">查看蛋仔公告</div><div class="drawer-item-sub">官方公告信息</div></div>
+    </div>
+  </nav>
+  <div class="drawer-footer">© 2026 XuanQian</div>
+</div>
+
+<header class="top-app-bar" id="header">
+  <button class="u-btn icon-btn ripple-host" onclick="toggleDrawer()" aria-label="菜单">
+    <span class="material-icons-round">menu</span>
+  </button>
+  <div class="top-app-bar-title">XuanQian 的网站</div>
+  <div class="toolbar-links">
+    <button class="u-btn announcement-fab" id="announcementFab" onclick="openAnnouncement()" aria-label="公告">
+      <span class="material-icons-round">campaign</span>
+      <span class="announcement-fab-text" id="announcementFabText"></span>
+    </button>
+    <button class="u-btn icon-btn ripple-host" id="themeToggle" onclick="openThemeMenu(event)" aria-label="主题设置" aria-haspopup="true" aria-expanded="false">
+      <span class="material-icons-round">palette</span>
+    </button>
+    <a class="u-btn toolbar-btn ripple-host" href="https://e-xq.github.io/th" target="_blank" aria-label="文字版">
+      <span class="material-icons-round">text_fields</span>
+      <span class="toolbar-btn-text">文字版</span>
+    </a>
+    <a class="u-btn toolbar-btn ripple-host" href="https://github.com/e-xq" target="_blank" aria-label="GitHub">
+      <span class="material-icons-round">code</span>
+      <span class="toolbar-btn-text">GitHub</span>
+    </a>
+  </div>
+  <button class="u-btn overflow-btn" id="overflowBtn" onclick="toggleOverflowMenu(event)" aria-label="更多" aria-haspopup="true">
+    <span class="material-icons-round">more_horiz</span>
+  </button>
+</header>
+
+<div class="theme-menu overflow-menu" id="overflowMenu" role="menu" aria-label="更多操作">
+  <button class="u-btn overflow-item" role="menuitem" onclick="overflowAction('notice')"><span class="material-icons-round">campaign</span>公告</button>
+  <button class="u-btn overflow-item" role="menuitem" onclick="overflowAction('text')"><span class="material-icons-round">text_fields</span>文字版</button>
+  <button class="u-btn overflow-item" role="menuitem" onclick="overflowAction('github')"><span class="material-icons-round">code</span>GitHub</button>
+  <button class="u-btn overflow-item" role="menuitem" onclick="overflowAction('theme')"><span class="material-icons-round">palette</span>主题</button>
+</div>
+
+<div class="theme-scrim" id="themeScrim" onclick="closeMenus()"></div>
+<div class="theme-menu" id="themeMenu" role="menu" aria-label="主题设置">
+  <div class="theme-menu-heading">主题管理器</div>
+  <div class="theme-menu-group">
+    <div class="theme-menu-label">外观</div>
+    <div class="segmented" id="segAppearance" role="radiogroup" aria-label="外观" style="--seg-n:2;--seg-i:1">
+      <span class="segmented-ind"></span>
+      <button class="u-btn segmented-item" role="radio" aria-checked="false" data-value="dark" onclick="setAppearance('dark')">
+        <span class="material-icons-round segmented-check">check</span>
+        <span class="segmented-text">深色</span>
+      </button>
+      <button class="u-btn segmented-item is-selected" role="radio" aria-checked="true" data-value="light" onclick="setAppearance('light')">
+        <span class="material-icons-round segmented-check">check</span>
+        <span class="segmented-text">浅色</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-menu-group">
+    <div class="theme-menu-label">主题</div>
+    <div class="segmented" id="segSkin" role="radiogroup" aria-label="主题" style="--seg-n:2;--seg-i:0">
+      <span class="segmented-ind"></span>
+      <button class="u-btn segmented-item is-selected" role="radio" aria-checked="true" data-value="md3" onclick="setSkin('md3')">
+        <span class="material-icons-round segmented-check">check</span>
+        <span class="segmented-text">MD3</span>
+      </button>
+      <button class="u-btn segmented-item" role="radio" aria-checked="false" data-value="ios27" onclick="setSkin('ios27')">
+        <span class="material-icons-round segmented-check">check</span>
+        <span class="segmented-text">iOS 27</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="skin-sweep" id="skinSweep" aria-hidden="true">
+  <div class="skin-sweep-halo"></div>
+  <div class="skin-sweep-edge"></div>
+</div>
+
+<div class="disclaimer-overlay" id="disclaimerOverlay"></div>
+<div class="disclaimer-dialog" id="disclaimerDialog">
+  <div class="disclaimer-icon"><span class="material-icons-round">description</span></div>
+  <div class="disclaimer-title">免责申明</div>
+  <div class="disclaimer-text">使用本站前，请阅读并同意以下声明</div>
+  <div class="disclaimer-link"><a href="disclaimer.html" target="_blank">查看免责申明</a></div>
+  <div class="disclaimer-buttons">
+    <button class="u-btn disclaimer-btn decline ripple-host" onclick="handleDisclaimer(false)"><span class="material-icons-round" style="font-size:18px">close</span>不同意</button>
+    <button class="u-btn disclaimer-btn accept ripple-host" onclick="handleDisclaimer(true)"><span class="material-icons-round" style="font-size:18px">check</span>同意</button>
+  </div>
+</div>
+
+<div class="announcement-overlay" id="announcementOverlay" onclick="closeAnnouncement()"></div>
+<div class="announcement-dialog" id="announcementDialog">
+  <div class="announcement-dialog-header">
+    <div class="announcement-dialog-title"><span class="material-icons-round">campaign</span>公告</div>
+    <button class="u-btn announcement-dialog-close ripple-host" onclick="closeAnnouncement()" aria-label="关闭">
+      <span class="material-icons-round">close</span>
+    </button>
+  </div>
+  <div class="announcement-dialog-content" id="announcementDialogContent"></div>
+</div>
+
+<div id="NoticeLoadingOverlay">
+  <div id="NoticeLoadingDialog">
+    <button class="u-btn nl-close" onclick="closeNoticeLoading()">✕</button>
+    <div class="nl-header">
+      <div class="nl-title"><span class="material-icons-round">cloud_download</span>正在加载公告资源...</div>
+    </div>
+    <div class="nl-progress-track">
+      <div class="nl-progress-fill" id="NLProgressFill"></div>
+    </div>
+    <div class="nl-status" id="NLStatus">准备中...</div>
+  </div>
+</div>
+
+<div id="GameNoticeOverlay" onclick="closeGameNotice()"></div>
+<div id="NoticeSceneWrapper" onclick="closeGameNotice()">
+  <div class="SceneScale" id="NoticeSceneScale" onclick="event.stopPropagation()">
+    <div class="SceneInner" id="NoticeSceneInner">
+      <div class="Panel_all">
+        <div class="Panel_bg" onclick="closeGameNotice()">
+          <div class="Image_bg"></div>
+          <div class="Image_bg_mask"></div>
+        </div>
+        <div class="btn_back" onclick="closeGameNotice()"></div>
+        <div class="Panel_title"><div class="RText_title"></div></div>
+        <div class="ListView_announcement" id="NPListViewAnnouncement"></div>
+        <div class="Panel_details">
+          <div class="ListView_content" id="NPListViewContent"></div>
+          <div class="Panel_arrow"><div class="Image_arrow"></div></div>
+          <div class="Panel_slider" id="NPPanelSlider">
+            <div class="slider-bg"></div>
+            <div class="slider-bar"></div>
+          </div>
+          <div class="Image_cartoon"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="navigation-rail" id="navRail">
+  <div class="nav-rail-item active" data-section="hero-section">
+    <span class="material-icons-round icon ripple-host">home</span>
+    <span class="label">主页</span>
+  </div>
+  <div class="nav-rail-item" data-section="unpacker-section">
+    <span class="material-icons-round icon ripple-host">folder_zip</span>
+    <span class="label">解包</span>
+  </div>
+  <div class="nav-rail-item" data-section="auto-unpacker-section">
+    <span class="material-icons-round icon ripple-host">description</span>
+    <span class="label">自动解包</span>
+  </div>
+  <div class="nav-rail-item" data-section="audio-renamer-section">
+    <span class="material-icons-round icon ripple-host">audio_file</span>
+    <span class="label">音频</span>
+  </div>
+</nav>
+
+<nav class="ios-tabbar tabs" id="iosTabBar" aria-label="页面导航">
+  <button class="u-btn ios-tab tab active" data-section="hero-section" aria-label="主页">
+    <span class="material-icons-round">home</span>
+    <span class="ios-tab-label">主页</span>
+  </button>
+  <button class="u-btn ios-tab tab" data-section="unpacker-section" aria-label="解包">
+    <span class="material-icons-round">folder_zip</span>
+    <span class="ios-tab-label">解包</span>
+  </button>
+  <button class="u-btn ios-tab tab" data-section="auto-unpacker-section" aria-label="自动解包">
+    <span class="material-icons-round">description</span>
+    <span class="ios-tab-label">自动解包</span>
+  </button>
+  <button class="u-btn ios-tab tab" data-section="audio-renamer-section" aria-label="音频">
+    <span class="material-icons-round">audio_file</span>
+    <span class="ios-tab-label">音频</span>
+  </button>
+</nav>
+
+<main class="main">
+  <div class="announcement-bar" id="announcementBar" onclick="openAnnouncement()">
+    <div class="announcement-bar-inner">
+      <span class="material-icons-round">campaign</span>
+      <span class="announcement-bar-title" id="announcementTitle"></span>
+      <span class="material-icons-round">expand_more</span>
+    </div>
+  </div>
+  <section class="hero fade-in" id="hero-section">
+    <div class="hero-content">
+      <div class="hero-header">
+        <img class="hero-avatar" src="https://fastly.jsdelivr.net/gh/e-xq/e-xq.github.io@main/8yspqt5zfm-300x300.webp" alt="XuanQian">
+        <h1 class="hero-title">XuanQian</h1>
+        <p class="hero-subtitle">欢迎大家来到我的网站！</p>
+      </div>
+      <p class="hero-bio-intro">悬铅个人介绍</p>
+      <p class="hero-bio">大家好我是悬铅<br>我是一个爱玩蛋仔的银<br>同时也喜欢研究/解包蛋仔<br>我也是一个电子产品爱好者</p>
+      <div class="hero-chips">
+        <div class="u-btn chip"><span class="material-icons-round">sports_esports</span>蛋仔派对</div>
+        <div class="u-btn chip"><span class="material-icons-round">build</span>工具开发</div>
+        <div class="u-btn chip"><span class="material-icons-round">code</span>Python</div>
+        <div class="u-btn chip"><span class="material-icons-round">devices</span>电子产品</div>
+      </div>
+    </div>
+    <div class="hero-gallery">
+      <div class="gallery-title">
+        <span class="material-icons-round">photo_library</span>
+        悬铅的游戏实况截图
+      </div>
+      <div class="gallery-card">
+        <div class="gallery-container" id="galleryContainer">
+          <div class="gallery-arrows">
+            <button class="u-btn gallery-arrow ripple-host" onclick="galleryPrev()"><span class="material-icons-round">chevron_left</span></button>
+            <button class="u-btn gallery-arrow ripple-host" onclick="galleryNext()"><span class="material-icons-round">chevron_right</span></button>
+          </div>
+          <button class="u-btn gallery-dl-btn ripple-host" onclick="galleryDownload()" title="下载图片"><span class="material-icons-round">download</span></button>
+        </div>
+        <div class="gallery-nav" id="galleryNav"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in" id="unpacker-section">
+    <div class="section-header">
+      <h2 class="section-title"><span class="material-icons-round">folder_zip</span>解包脚本</h2>
+      <p class="section-subtitle">蛋仔派对 NPK / PPK 文件解包工具，基于 Python 开发。</p>
+    </div>
+    <div class="info-card warn-card">
+      <div class="warn-row">
+        <span class="material-icons-round warn-icon">warning</span>
+        <div class="warn-text"><strong>免责声明：</strong>该脚本仅供个人学习和研究使用，禁止用于任何商业用途或违反软件用户协议的行为，使用者需自行承担使用风险。</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="u-btn tab active" data-tab="npk" onclick="switchTab('unpacker', 'npk')">
+        <span class="material-icons-round">inventory_2</span>NPK 解包
+      </button>
+      <button class="u-btn tab" data-tab="ppk" onclick="switchTab('unpacker', 'ppk')">
+        <span class="material-icons-round">folder_zip</span>PPK 解包
+      </button>
+    </div>
+    <div class="tab-content active" id="panel-npk">
+      <div class="tool-page">
+        <div class="dep-block">
+          <div class="dep-label">依赖安装</div>
+          <div class="dep-code">
+            <span class="dep-code-text" id="npk-cmd">pip install zstandard tqdm</span>
+            <button class="u-btn dep-copy ripple-host" onclick="copyText('npk-cmd')"><span class="material-icons-round">content_copy</span></button>
+          </div>
+        </div>
+        <div class="dl-section" id="npk-card">
+          <div class="dl-title">NPK Unlocker</div>
+          <div id="npk-dl"><div class="loading"><div class="spinner"></div>获取版本中...</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" id="panel-ppk">
+      <div class="tool-page">
+        <div class="dep-block">
+          <div class="dep-label">依赖安装</div>
+          <div class="dep-code">
+            <span class="dep-code-text" id="ppk-cmd">pip install zstandard</span>
+            <button class="u-btn dep-copy ripple-host" onclick="copyText('ppk-cmd')"><span class="material-icons-round">content_copy</span></button>
+          </div>
+        </div>
+        <div class="dl-section" id="ppk-card">
+          <div class="dl-title">PPK Unlocker</div>
+          <div id="ppk-dl"><div class="loading"><div class="spinner secondary"></div>获取版本中...</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in" id="auto-unpacker-section">
+    <div class="section-header">
+      <h2 class="section-title"><span class="material-icons-round">description</span>自动解包脚本</h2>
+      <p class="section-subtitle">蛋仔编辑器自动解包脚本，基于 Python 开发。</p>
+    </div>
+    <div class="info-card warn-card">
+      <div class="warn-row">
+        <span class="material-icons-round warn-icon">warning</span>
+        <div class="warn-text"><strong>免责声明：</strong>该脚本仅供个人学习和研究使用，禁止用于任何商业用途或违反软件用户协议的行为，使用者需自行承担使用风险。</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="u-btn tab active" data-tab="filelist" onclick="switchAutoTab('filelist')">
+        <span class="material-icons-round">list_alt</span>File_List 版本
+      </button>
+      <button class="u-btn tab" data-tab="map" onclick="switchAutoTab('map')">
+        <span class="material-icons-round">map</span>Map 版本
+      </button>
+    </div>
+    <div class="tab-content active" id="panel-filelist">
+      <div class="tool-page">
+        <div class="dl-section" id="filelist-card">
+          <div class="dl-title">File List 提取</div>
+          <div id="filelist-dl"><div class="loading"><div class="spinner secondary"></div>加载中...</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-content" id="panel-map">
+      <div class="tool-page">
+        <div class="tabs" id="mapSubTabs">
+          <button class="u-btn tab active" data-sub="filter" onclick="switchMapSub('filter')">字符串提取</button>
+          <button class="u-btn tab" data-sub="root" onclick="switchMapSub('root')">根目录提取</button>
+          <button class="u-btn tab" data-sub="full" onclick="switchMapSub('full')">全部提取</button>
+        </div>
+        <div class="dl-section" id="map-card">
+          <div class="dl-title">Map 提取 · <span id="map-sub-label">字符串提取</span></div>
+          <div id="map-dl"><div class="loading"><div class="spinner secondary"></div>加载中...</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in" id="audio-renamer-section">
+    <div class="section-header">
+      <h2 class="section-title"><span class="material-icons-round">audio_file</span>音频资源重命名工具</h2>
+      <p class="section-subtitle">将《蛋仔派对》PC 客户端提取的 .bnk 和 .wem 音频文件批量重命名为中文名称。</p>
+    </div>
+    <div class="info-card warn-card">
+      <div class="warn-row">
+        <span class="material-icons-round warn-icon">warning</span>
+        <div class="warn-text"><strong>免责声明：</strong>该脚本仅供个人学习和研究使用，禁止用于任何商业用途或违反软件用户协议的行为，使用者需自行承担使用风险。</div>
+      </div>
+    </div>
+    <div class="tool-page">
+      <div class="dl-section" id="audio-card">
+        <div class="dl-title">BNK &amp; WEM 重命名</div>
+        <div id="audio-dl"><div class="loading"><div class="spinner"></div>加载中...</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 XuanQian · 基于 GitHub Pages 托管</footer>
+</main>
+
+<div id="snackbar">
+  <span class="material-icons-round" id="snackbar-icon">check_circle</span>
+  <span id="snackbar-text"></span>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/skin.js" defer></script>
+</body>
+</html>
