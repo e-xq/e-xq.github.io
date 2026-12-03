@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#669df6">
   <title>XuanQian 的网站</title>
   <script>history.scrollRestoration = 'manual';</script>
-  <script>document.documentElement.setAttribute('data-skin', (new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin')) === 'ios27' ? 'ios27' : 'md3');</script>
+  <script>document.documentElement.setAttribute('data-skin', (new URLSearchParams(location.search).get('skin') || localStorage.getItem('skin')) === 'md3' ? 'md3' : 'ios27');</script>
   <link rel="icon" type="image/webp" href="https://fastly.jsdelivr.net/gh/e-xq/e-xq.github.io@main/right_icon_6f50e56a_inverted.webp">
   <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://cn-sy1.rains3.com" crossorigin>
@@ -149,13 +149,13 @@
   </div>
   <div class="theme-menu-group">
     <div class="theme-menu-label">主题</div>
-    <div class="segmented" id="segSkin" role="radiogroup" aria-label="主题" style="--seg-n:2;--seg-i:0">
+    <div class="segmented" id="segSkin" role="radiogroup" aria-label="主题" style="--seg-n:2;--seg-i:1">
       <span class="segmented-ind"></span>
-      <button class="u-btn segmented-item is-selected" role="radio" aria-checked="true" data-value="md3" onclick="setSkin('md3')">
+      <button class="u-btn segmented-item" role="radio" aria-checked="false" data-value="md3" onclick="setSkin('md3')">
         <span class="material-icons-round segmented-check">check</span>
         <span class="segmented-text">MD3</span>
       </button>
-      <button class="u-btn segmented-item" role="radio" aria-checked="false" data-value="ios27" onclick="setSkin('ios27')">
+      <button class="u-btn segmented-item is-selected" role="radio" aria-checked="true" data-value="ios27" onclick="setSkin('ios27')">
         <span class="material-icons-round segmented-check">check</span>
         <span class="segmented-text">iOS 27</span>
       </button>
@@ -351,11 +351,11 @@
         <div class="epk-copy">
           <div class="epk-block">
             <p class="epk-block-title">这是什么</p>
-            <p class="epk-block-text">XQ EGGY Package Tools 是一套跑在本地的蛋仔派对资源工具。打开 NPK / PPK 容器后按原始目录树摊开，图片、音频、文本即时预览与导出，全程离线，文件不经过任何服务器。</p>
+            <p class="epk-block-text">「XQ EGGY Package Tools」简称「XQ EPK Tools」这是一套跑在本地的资源查看器 可打开本地NPK / 在线获取 支持包内图片、音频、模型等资源即时预览与导出</p>
           </div>
           <div class="epk-block">
             <p class="epk-block-title">怎么做的</p>
-            <p class="epk-block-text">NPK 与 PPK 本质是带索引的归档包，索引段做过异或加长度混淆。解析器用 Python 重写，解密索引后按偏移定位每个条目，再交给查看器渲染。桌面端与安卓端共用同一套 Kotlin 逻辑。</p>
+            <p class="epk-block-text">NPK本质是带索引的zstandard归档包 索引段/额外Filelist 被混淆与加密 解密索引/额外Filelist后按偏移定位每个条目 接着交给查看器渲染</p>
           </div>
         </div>
       </div>
@@ -404,7 +404,23 @@
     </div>
 
     <div class="epk-panel" id="epkPanel-tools">
-      <p class="epk-panel-sub">[Errno 2] NotFound </p>
+      <div class="tool-page">
+        <div class="dl-body">
+          <div class="dl-versions" id="toolList">
+            <button class="u-btn dl-ver is-active" data-tool="gmp">GMP 浏览器</button>
+            <button class="u-btn dl-ver" data-tool="image">图像预览器</button>
+            <button class="u-btn dl-ver" data-tool="hex">16 进制查看器</button>
+            <button class="u-btn dl-ver" data-tool="mesh">模型查看器</button>
+            <button class="u-btn dl-ver" data-tool="neox">NeoX 属性表查看器</button>
+          </div>
+          <div class="tool-stage">
+            <div class="tool-shot">
+              <img id="toolShotImg" alt="" src="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/assets/epk_demo/Tools/gmp.JPG">
+              <div class="tool-shot-nav" id="toolShotNav"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
   </section>

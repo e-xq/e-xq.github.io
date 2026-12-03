@@ -7,7 +7,7 @@
   var THEME_KEY = 'theme';
   var DUR_SWEEP = 860;
 
-  var skin = root.getAttribute('data-skin') === 'ios27' ? 'ios27' : 'md3';
+  var skin = root.getAttribute('data-skin') === 'md3' ? 'md3' : 'ios27';
   var appearance = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   var sweeping = false;
 

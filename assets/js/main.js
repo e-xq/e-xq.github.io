@@ -1889,3 +1889,55 @@ function releaseVideoBlobs() {
   videoBlobCache.forEach(url => { try { URL.revokeObjectURL(url); } catch (e) {} });
   videoBlobCache.clear();
 }
+
+/* ===== EPK Tools 画廊 ===== */
+const TOOL_BASE = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/assets/epk_demo/Tools/';
+const TOOL_SHOTS = {
+  gmp: ['gmp.JPG', 'gmp1.JPG'],
+  image: ['imageview.jpg'],
+  hex: ['hxe.jpg'],
+  mesh: ['Mesh1.jpg'],
+  neox: ['T.JPG']
+};
+
+function renderToolNav(key, idx) {
+  const nav = document.getElementById('toolShotNav');
+  const list = TOOL_SHOTS[key] || [];
+  if (!nav) return;
+  nav.hidden = list.length < 2;
+  nav.innerHTML = '';
+  if (list.length < 2) return;
+  list.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'u-btn gallery-dot' + (i === idx ? ' active' : '');
+    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 张');
+    b.onclick = e => { e.stopPropagation(); renderToolShot(key, i, true); };
+    nav.appendChild(b);
+  });
+}
+
+function renderToolShot(key, idx, animate) {
+  const img = document.getElementById('toolShotImg');
+  const list = TOOL_SHOTS[key] || [];
+  if (!img || !list.length) return;
+  const src = TOOL_BASE + list[idx];
+  renderToolNav(key, idx);
+  if (!animate) { img.src = src; return; }
+  img.classList.add('switching');
+  setTimeout(() => {
+    img.addEventListener('load', () => img.classList.remove('switching'), { once: true });
+    img.src = src;
+  }, 130);
+}
+
+(function bindToolList() {
+  const list = document.getElementById('toolList');
+  if (!list) return;
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.dl-ver');
+    if (!b || !b.dataset.tool) return;
+    list.querySelectorAll('.dl-ver').forEach(x => x.classList.toggle('is-active', x === b));
+    renderToolShot(b.dataset.tool, 0, true);
+  });
+  renderToolNav('gmp', 0);
+})();

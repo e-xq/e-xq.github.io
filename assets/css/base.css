@@ -1405,9 +1405,7 @@
       background: var(--md-surface-container); line-height: 0;
     }
     .epk-video video {
-      display: block; width: 100%;
-      aspect-ratio: var(--ar, 16 / 9);
-      object-fit: contain;
+      display: block; width: 100%; height: auto;
       background: #000;
       border-radius: 22px;
     }
@@ -1595,3 +1593,34 @@
       font-variant-numeric: tabular-nums;
       min-width: 72px; text-align: right; flex-shrink: 0;
     }
+
+
+    /* EPK Tools 面板 */
+    .tool-stage {
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-sys-shape-corner-large);
+      padding: 12px;
+      display: flex; align-items: center;
+      min-height: 200px;
+    }
+    .tool-shot {
+      position: relative; width: 100%;
+      border-radius: 14px; overflow: hidden;
+      background: var(--md-surface-container);
+    }
+    .tool-shot img {
+      display: block; width: 100%; height: auto;
+      transition: opacity 240ms ease, transform 240ms cubic-bezier(.2, 0, 0, 1);
+    }
+    .tool-shot img.switching { opacity: 0; transform: scale(.985); }
+    .tool-shot-nav {
+      position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+      display: flex; gap: 8px; padding: 6px 10px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background: rgba(0, 0, 0, .32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .tool-shot-nav[hidden] { display: none; }
+    .tool-shot-nav .gallery-dot { background: rgba(255, 255, 255, .45); }
+    .tool-shot-nav .gallery-dot.active { background: #fff; }
