@@ -175,9 +175,13 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
     .disclaimer-dialog.visible { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; }
-    .disclaimer-icon { font-size: 48px; color: var(--md-error); margin-bottom: 16px; }
+    .disclaimer-icon {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px; color: var(--md-error);
+      margin-bottom: 16px;
+    }
     .disclaimer-icon .material-icons-round { font-size: 48px; }
-    .disclaimer-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .disclaimer-title { font-size: 20px; font-weight: 600; margin-bottom: 8px; text-align: center; }
     .disclaimer-text { font-size: 14px; color: var(--md-on-surface-variant); margin-bottom: 16px; text-align: center; }
     .disclaimer-link { font-size: 14px; margin-bottom: 24px; }
     .disclaimer-link a { color: var(--md-primary); text-decoration: underline; transition: color var(--md-motion-3); }

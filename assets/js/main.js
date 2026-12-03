@@ -2011,3 +2011,25 @@ function showTool(key) {
   });
   showTool('gmp');
 })();
+
+/* ===== 免责声明弹窗：焦点锁定 ===== */
+(function bindDisclaimerFocusTrap() {
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const dlg = document.getElementById('disclaimerDialog');
+    if (!dlg || !dlg.classList.contains('visible')) return;
+    const items = Array.from(
+      dlg.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(el => el.offsetParent !== null);
+    if (!items.length) { e.preventDefault(); return; }
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }, true);
+})();
