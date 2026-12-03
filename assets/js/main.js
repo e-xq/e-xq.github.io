@@ -67,11 +67,17 @@
     if (bgVideo) bgVideo.style.filter = '';
     dOpen = false;
   }
-  function toggleDrawer() { dOpen ? closeDrawer() : openDrawer(); }
+  function toggleDrawer() {
+    const dlg = document.getElementById('announcementDialog');
+    if (dlg && dlg.classList.contains('visible')) return;
+    dOpen ? closeDrawer() : openDrawer();
+  }
 
   /* ===== 手势追踪 ===== */
   let tx = 0, ty = 0, tmoved = false, tmode = null;
   document.addEventListener('touchstart', e => {
+    const dlg = document.getElementById('announcementDialog');
+    if (dlg && dlg.classList.contains('visible')) { tmode = null; return; }
     tx = e.touches[0].clientX; ty = e.touches[0].clientY; tmoved = false; tmode = null;
     if (e.target.closest && e.target.closest('.ios-tabbar, .tabs, .gallery-container')) return;
     if (document.getElementById('drawer').classList.contains('open')) tmode = 'close';

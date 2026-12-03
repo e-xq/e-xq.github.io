@@ -1513,3 +1513,10 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
   color: #111;
 }
 [data-skin="ios27"] .epk-panel-title { color: var(--md-primary); font-weight: 400; }
+
+[data-skin="ios27"] .warn-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+[data-skin="ios27"] .warn-row .warn-icon { margin-top: 2px; }
