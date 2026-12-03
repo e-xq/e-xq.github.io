@@ -38,7 +38,7 @@
 
 <div class="drawer" id="drawer">
   <div class="drawer-header">
-    <img class="drawer-avatar" src="https://fastly.jsdelivr.net/gh/e-xq/e-xq.github.io@main/8yspqt5zfm-300x300.webp" alt="XuanQian">
+    <img class="drawer-avatar" src="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/8yspqt5zfm-300x300.jpg" alt="XuanQian">
     <div class="drawer-info">
       <div class="drawer-name">XuanQian</div>
       <div class="drawer-sub">蛋仔派对爱好者 / 工具开发者</div>
@@ -109,10 +109,6 @@
     <button class="u-btn icon-btn ripple-host" id="themeToggle" onclick="openThemeMenu(event)" aria-label="主题设置" aria-haspopup="true" aria-expanded="false">
       <span class="material-icons-round">palette</span>
     </button>
-    <a class="u-btn toolbar-btn ripple-host" href="https://e-xq.github.io/th" target="_blank" aria-label="文字版">
-      <span class="material-icons-round">text_fields</span>
-      <span class="toolbar-btn-text">文字版</span>
-    </a>
     <a class="u-btn toolbar-btn ripple-host" href="https://github.com/e-xq" target="_blank" aria-label="GitHub">
       <span class="material-icons-round">code</span>
       <span class="toolbar-btn-text">GitHub</span>
@@ -287,7 +283,7 @@
   <section class="hero fade-in" id="hero-section">
     <div class="hero-content">
       <div class="hero-header">
-        <img class="hero-avatar" src="https://fastly.jsdelivr.net/gh/e-xq/e-xq.github.io@main/8yspqt5zfm-300x300.webp" alt="XuanQian">
+        <img class="hero-avatar" src="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/8yspqt5zfm-300x300.jpg" alt="XuanQian">
         <h1 class="hero-title">XuanQian</h1>
         <p class="hero-subtitle">欢迎大家来到我的网站！</p>
       </div>
@@ -323,6 +319,7 @@
     <div class="section-header">
       <h2 class="section-title"><span class="material-icons-round">file_copy</span>XQ EGGY Package Tools</h2>
       <p class="section-subtitle">用于离线 / 在线偷吃 Eggy Party Assets，自带各文件查看器</p>
+      <p class="section-note"><span class="material-icons-round">info</span>由于录屏原因 "Tools" 页面「模型查看器」条目的演示视频帧率不稳定</p>
     </div>
     <div class="epk-warn">
       <span class="material-icons-round">visibility</span>
@@ -371,6 +368,7 @@
         <div class="epk-video-cover">
           <span class="epk-play-icon"><span class="material-icons-round">play_arrow</span></span>
         </div>
+        <button class="u-btn epk-video-exit" aria-label="退出播放"><span class="material-icons-round">close</span></button>
         <div class="epk-video-bottom">
           <div class="epk-video-bar">
             <button class="u-btn epk-video-btn" aria-label="播放/暂停"><span class="material-icons-round">pause</span></button>
@@ -392,6 +390,7 @@
         <div class="epk-video-cover">
           <span class="epk-play-icon"><span class="material-icons-round">play_arrow</span></span>
         </div>
+        <button class="u-btn epk-video-exit" aria-label="退出播放"><span class="material-icons-round">close</span></button>
         <div class="epk-video-bottom">
           <div class="epk-video-bar">
             <button class="u-btn epk-video-btn" aria-label="播放/暂停"><span class="material-icons-round">pause</span></button>
@@ -406,18 +405,23 @@
     <div class="epk-panel" id="epkPanel-tools">
       <div class="tool-page">
         <div class="dl-body">
-          <div class="dl-versions" id="toolList">
-            <button class="u-btn dl-ver is-active" data-tool="gmp">GMP 浏览器</button>
-            <button class="u-btn dl-ver" data-tool="image">图像预览器</button>
-            <button class="u-btn dl-ver" data-tool="hex">16 进制查看器</button>
-            <button class="u-btn dl-ver" data-tool="mesh">模型查看器</button>
-            <button class="u-btn dl-ver" data-tool="neox">NeoX 属性表查看器</button>
+          <div class="epk-tool-list" id="toolList">
+            <button class="u-btn epk-tool-item is-active" data-tool="gmp">GMP 浏览器</button>
+            <button class="u-btn epk-tool-item" data-tool="image">图像预览器</button>
+            <button class="u-btn epk-tool-item" data-tool="hex">16 进制查看器</button>
+            <button class="u-btn epk-tool-item" data-tool="mesh">模型查看器</button>
+            <button class="u-btn epk-tool-item" data-tool="neox">NeoX 属性表查看器</button>
           </div>
           <div class="tool-stage">
-            <div class="tool-shot">
-              <img id="toolShotImg" alt="" src="https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/assets/epk_demo/Tools/gmp.JPG">
-              <div class="tool-shot-nav" id="toolShotNav"></div>
+            <div class="gallery-container" id="toolGalleryContainer">
+              <div class="gallery-arrows">
+                <button class="u-btn gallery-arrow ripple-host" onclick="toolGalleryPrev()"><span class="material-icons-round">chevron_left</span></button>
+                <button class="u-btn gallery-arrow ripple-host" onclick="toolGalleryNext()"><span class="material-icons-round">chevron_right</span></button>
+              </div>
+              <button class="u-btn gallery-dl-btn ripple-host" onclick="toolGalleryDownload()"><span class="material-icons-round">download</span></button>
+              <button class="u-btn gallery-fs-btn ripple-host" onclick="toolGalleryFullscreen()"><span class="material-icons-round">fullscreen</span></button>
             </div>
+            <div class="gallery-nav" id="toolGalleryNav"></div>
           </div>
         </div>
       </div>
@@ -542,28 +546,6 @@
 
 
 
-<div class="img-preview video-preview" id="videoPreview" role="dialog" aria-modal="true" aria-label="视频预览">
-  <div class="img-preview-panel">
-    <div class="img-preview-head">
-      <span class="img-preview-title"><span class="material-icons-round">movie</span>视频预览</span>
-      <button class="u-btn img-preview-close" onclick="closeVideoPreview()" aria-label="关闭"><span class="material-icons-round">close</span></button>
-    </div>
-    <div class="video-stage" id="videoStage">
-      <video id="videoEl" playsinline></video>
-      <div class="video-spinner" id="videoSpinner" hidden><div class="spinner"></div></div>
-    </div>
-    <div class="video-controls">
-      <button class="u-btn video-play-btn" onclick="toggleVideoPlay()" aria-label="播放/暂停">
-        <span class="material-icons-round" id="videoPlayIcon">pause</span>
-      </button>
-      <div class="video-track" id="videoTrack">
-        <div class="video-fill" id="videoFill"></div>
-        <div class="video-knob" id="videoKnob"></div>
-      </div>
-      <span class="video-time" id="videoTime">0:00</span>
-    </div>
-  </div>
-</div>
 
 <div class="img-preview" id="imgPreview" role="dialog" aria-modal="true" aria-label="图片预览">
   <div class="img-preview-panel">
