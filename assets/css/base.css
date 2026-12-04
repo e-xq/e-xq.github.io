@@ -739,7 +739,7 @@
     .nav-rail-item:hover .label { color: var(--md-on-surface); }
     .nav-rail-item.active .label { color: var(--md-on-primary-container); }
 
-    .main { margin-top: 64px; min-height: calc(100vh - 64px); transition: opacity var(--md-motion-5), margin-left var(--md-motion-5), filter var(--md-motion-5); }
+    .main { margin-top: var(--top-inset, 64px); min-height: calc(100vh - var(--top-inset, 64px)); padding-bottom: var(--bottom-inset, 0px); transition: opacity var(--md-motion-5), margin-left var(--md-motion-5), filter var(--md-motion-5); }
     body.is-mobile .drawer-backdrop.visible ~ .drawer ~ .top-app-bar ~ .main, body.is-mobile .drawer-backdrop.drag ~ .drawer ~ .top-app-bar ~ .main { filter: blur(var(--drawer-blur,2px)); pointer-events: none; }
     .drawer-backdrop.visible ~ .top-app-bar, .drawer-backdrop.drag ~ .top-app-bar { filter: blur(var(--drawer-blur,2px)); transition: filter var(--md-motion-5); }
     body.is-desktop .main { margin-left: 88px; }

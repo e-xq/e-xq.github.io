@@ -2036,3 +2036,27 @@ function shouldOpenExternal() {
   if (w > h && w >= 900) return false;
   return window.matchMedia('(pointer: coarse)').matches || w < 768;
 }
+
+(function syncLayoutInsets() {
+  let raf = 0;
+  function apply() {
+    const head = document.getElementById('header');
+    const bar = document.getElementById('iosTabBar');
+    const top = (head && head.offsetHeight) ? head.offsetHeight : 64;
+    const bottom = (bar && bar.offsetWidth && getComputedStyle(bar).display !== 'none') ? bar.offsetHeight : 0;
+    const root = document.documentElement;
+    root.style.setProperty('--top-inset', top + 'px');
+    root.style.setProperty('--bottom-inset', bottom + 'px');
+  }
+  function schedule() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => { raf = 0; apply(); });
+  }
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('orientationchange', schedule, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', schedule, { passive: true });
+  apply();
+  window.addEventListener('load', schedule);
+  setTimeout(apply, 300);
+  setTimeout(apply, 1200);
+})();
