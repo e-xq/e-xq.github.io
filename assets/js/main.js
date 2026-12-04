@@ -14,7 +14,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     'U': 'auto'
   };
 
-  /* ===== 涟漪动效 ===== */
   document.addEventListener('click', function(e) {
     const host = e.target.closest('.ripple-host');
     if (!host) return;
@@ -31,7 +30,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     span.addEventListener('animationend', () => span.remove());
   });
 
-  /* ===== 按钮防抖 ===== */
   let btnLock = false;
   document.addEventListener('click', e => {
     const btn = e.target.closest('button');
@@ -42,7 +40,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     setTimeout(() => { btnLock = false; }, 300);
   });
 
-  /* ===== 抽屉 ===== */
   let dOpen = false;
   function _setDrawerBlur(px) { document.documentElement.style.setProperty('--drawer-blur', px + 'px'); }
   function _clearDrawerDrag() {
@@ -74,7 +71,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     dOpen ? closeDrawer() : openDrawer();
   }
 
-  /* ===== 手势追踪 ===== */
   let tx = 0, ty = 0, tmoved = false, tmode = null;
   document.addEventListener('touchstart', e => {
     const dlg = document.getElementById('announcementDialog');
@@ -117,7 +113,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
   }, { passive: true });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
-  /* ===== 导航栏 ===== */
   const navItems = document.querySelectorAll('.nav-rail-item');
   navItems.forEach(item => {
     item.addEventListener('click', function() {
@@ -149,8 +144,7 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
   const sections = ['hero-section', 'epk-intro-section', 'unpacker-section', 'auto-unpacker-section', 'audio-renamer-section'];
   let isNavScrolling = false, navTimer = null, navCommitTimer = null;
   let activeSection = 'hero-section';
-  /* keep every section's latest ratio, not just the entries of the current callback —
-     a partial entry batch used to leave the rest stale and flip the indicator back and forth */
+
   const navRatios = new Map();
   const NAV_HYSTERESIS = 0.12;
 
@@ -162,8 +156,7 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
       if (r > bestRatio) { bestRatio = r; best = id; }
     });
     if (!best || best === activeSection) return;
-    /* require a clear lead over the section that is currently lit, otherwise a scroll
-       resting right on the boundary re-triggers on every frame */
+
     if (bestRatio < (navRatios.get(activeSection) || 0) + NAV_HYSTERESIS) return;
     updateNavRail(best);
   }
@@ -285,7 +278,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     return wrap;
   }
 
-  /* ===== 画廊：工厂，支持多实例 ===== */
   function createGallery(container, nav, opts) {
     opts = opts || {};
     const imgs = [];
@@ -512,7 +504,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     epkGallery.startAuto();
   }
 
-  /* ===== 选项卡 ===== */
   async function switchTab(scope, type) {
     const section = document.getElementById(scope === 'unpacker' ? 'unpacker-section' : 'auto-unpacker-section');
     const tabs = section.querySelectorAll(':scope > .tabs > .tab');
@@ -534,9 +525,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
   }
   function switchAutoTab(type) { switchTab('auto-unpacker', type); }
 
-  /* ===== 分段胶囊滑动指示器 =====
-     位置全靠 CSS 算：容器上的 --tab-n / --tab-i 驱动 .tab-indicator 的 left/width
-     切换时只改一个数字，滑块自己过渡过去，不用测量像素 */
   function syncTabBar(bar) {
     const tabs = bar.querySelectorAll(':scope > .tab');
     if (!tabs.length) return;
@@ -551,8 +539,7 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     bar.style.setProperty('--tab-n', String(tabs.length));
     bar.style.setProperty('--tab-i', String(idx));
   }
-  /* 命中判定 —— 照搬 DS：拿每个 tab 的 rect 判断指针落在谁身上
-     压在间隙上返回 null（DS 此刻不切），越过两端则吸附首尾 */
+
   function tabHitTest(bar, clientX) {
     const items = Array.from(bar.querySelectorAll(':scope > .tab'));
     let first = null, last = null, minLeft = Infinity, maxRight = -Infinity;
@@ -578,7 +565,7 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
       if (!tabDrag || tabDrag.bar !== bar || e.pointerId !== tabDrag.pointerId) return;
       if (Math.abs(e.clientX - tabDrag.startX) > 2) tabDrag.moved = true;
       const hit = tabHitTest(bar, e.clientX);
-      /* 过渡交给 CSS：这里只翻 index，位移自己缓动过去 */
+
       if (hit !== null && hit !== tabDrag.previewIdx) {
         tabDrag.previewIdx = hit;
         movePill(hit);
@@ -604,10 +591,8 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
       const d = takeDrag();
       if (!d) return;
 
-      /* 情况一 · 轻点：预览弹回原位，切换完全交给原生 click */
       if (!d.moved) { movePill(actIdx()); return; }
 
-      /* 情况二 · 拖动：落到指针最终所在的格子 */
       const hit = tabHitTest(bar, e.clientX);
       const idx = hit === null ? d.previewIdx : hit;
       if (idx !== actIdx()) listTabs()[idx].click();
@@ -622,13 +607,13 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     bar.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
       if (listTabs().length < 2) return;
-      /* 不用 setPointerCapture：那会把后继 click 的 target 抢成容器，tab 的 onclick 就收不到了 */
+
       tabDrag = { bar, pointerId: e.pointerId, startX: e.clientX, moved: false, previewIdx: actIdx() };
       bar.classList.add('is-dragging');
       document.addEventListener('pointermove', onMove, { passive: true });
       document.addEventListener('pointerup', onUp, true);
       document.addEventListener('pointercancel', onCancel, true);
-      /* DS 是「按下即预览」 */
+
       const hit = tabHitTest(bar, e.clientX);
       if (hit !== null && hit !== tabDrag.previewIdx) {
         tabDrag.previewIdx = hit;
@@ -663,7 +648,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     await buildAutoMap(sub);
   }
 
-  /* ===== 安全加固 ===== */
   if (window.opener && window !== window.top) {
     try { window.opener.location.origin === location.origin && (window.opener.location.href = '#'); } catch(e) {}
   }
@@ -672,7 +656,6 @@ const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
     if (!allowed) e.preventDefault();
   }, { passive: false });
 
-  /* ===== GitHub API ===== */
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function stripComments(json) {
     return json.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
@@ -1648,7 +1631,6 @@ if (isMobile) document.body.classList.add('is-mobile'); else document.body.class
 window.addEventListener('resize', updateBodyClass);
 updateBodyClass();
 
-/* ===== 图片预览 ===== */
 let imgZoom = 1, imgTx = 0, imgTy = 0, imgDrag = null, imgCleanTimer = null;
 
 function applyImgTransform() {
@@ -1745,7 +1727,6 @@ function closeImagePreview() {
   body.addEventListener('pointercancel', endDrag);
 })();
 
-/* ===== EPK 子面板 ===== */
 window.switchEpkTab = function (name) {
   const bar = document.getElementById('epkTabs');
   if (!bar) return;
@@ -1961,7 +1942,6 @@ function pauseEpkVideos() {
   document.querySelectorAll('.epk-video').forEach(r => r.classList.remove('is-playing', 'is-hover'));
 }
 
-/* ===== 视频 Blob 缓存：绕过 Range 限制，保证可任意 seek ===== */
 const videoBlobCache = new Map();
 
 async function resolveVideoSrc(src) {
@@ -1988,7 +1968,6 @@ function releaseVideoBlobs() {
   videoBlobCache.clear();
 }
 
-/* ===== EPK Tools 画廊 ===== */
 const TOOL_BASE = XQ_BUCKET + 'assets/epk_demo/Tools/';
 
 const toolImg = n => TOOL_BASE + n;
@@ -2030,7 +2009,6 @@ function showTool(key) {
   showTool('gmp');
 })();
 
-/* ===== 免责声明弹窗：焦点锁定 ===== */
 (function bindDisclaimerFocusTrap() {
   document.addEventListener('keydown', e => {
     if (e.key !== 'Tab') return;
@@ -2052,7 +2030,6 @@ function showTool(key) {
   }, true);
 })();
 
-/* 平板横屏够大时留在页面内，其余走新标签页 */
 function shouldOpenExternal() {
   const w = window.innerWidth;
   const h = window.innerHeight;

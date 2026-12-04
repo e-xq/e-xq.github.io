@@ -1,7 +1,4 @@
-/* 皮肤层：主题浮窗 / 切肤扫光 / iOS 27 玻璃皮肤 */
-/* 玻璃与动效数值取自 @rdlabo/ionic-theme-ios27，配色取 iOS 语义色 */
 
-/* ---------- token ---------- */
 
 :root {
   --md-primary-rgb: 65, 95, 145;
@@ -53,8 +50,6 @@
   --ios-destructive: #ff453a;
 }
 
-/* ---------- iOS 27 皮肤骨架 ---------- */
-
 [data-skin="ios27"] body {
   background: var(--ios-bg);
   color: var(--ios-label);
@@ -82,8 +77,6 @@
   padding-bottom: 24px;
   color: var(--md-on-surface-variant);
 }
-
-/* ---------- 顶部工具栏：材质放伪元素，只过渡透明度 ---------- */
 
 [data-skin="ios27"] .top-app-bar {
   top: max(10px, env(safe-area-inset-top));
@@ -243,13 +236,9 @@
 [data-skin="ios27"] .toolbar-links > * .material-icons-round { font-size: 21px; color: inherit; }
 [data-skin="ios27"] .toolbar-links > * .toolbar-btn-text { font-size: 15px; }
 
-/* 滚动后收窄，仅桌面 */
-
 @media (min-width: 1025px) {
   [data-skin="ios27"][data-scrolled="1"] .top-app-bar { width: min(760px, calc(100% - 96px)); }
 }
-
-/* ---------- 底部悬浮 tab bar ---------- */
 
 .ios-tabbar { display: none; }
 
@@ -334,8 +323,6 @@
 
 [data-skin="ios27"] .ios-tab:active { transform: scale(1.06); }
 
-/* ---------- 分段控件：复用 DS 胶囊，只换材质 ---------- */
-
 [data-skin="ios27"] .tabs:not(.ios-tabbar) {
   height: 44px;
   padding: 2px;
@@ -364,7 +351,6 @@
 [data-skin="ios27"] .tabs:not(.ios-tabbar) .tab.active:hover { background: transparent; }
 [data-skin="ios27"] .tabs:not(.ios-tabbar) .tab .material-icons-round { font-size: 19px; }
 
-/* 页面 tabs 与底部 tab bar 共用的玻璃滑块 */
 [data-skin="ios27"] .tabs > .tab-indicator {
   top: var(--tab-pad);
   bottom: var(--tab-pad);
@@ -393,8 +379,6 @@
     0 0 0 .5px rgba(0, 0, 0, .55),
     0 2px 8px rgba(0, 0, 0, .42);
 }
-
-/* ---------- 分组卡片 ---------- */
 
 [data-skin="ios27"] .info-card,
 [data-skin="ios27"] .dep-card,
@@ -488,8 +472,6 @@
 [data-skin="ios27"] .history-version { color: var(--ios-label); }
 [data-skin="ios27"] .history-filename { color: var(--md-on-surface-variant); }
 
-/* ---------- 按钮族 ---------- */
-
 [data-skin="ios27"] .filled-button,
 [data-skin="ios27"] .outlined-button {
   min-height: 44px;
@@ -561,8 +543,6 @@
 
 [data-skin="ios27"] .badge.secondary { background: var(--ios-fill); color: var(--md-on-surface-variant); }
 
-/* 圆形图标按钮 */
-
 [data-skin="ios27"] :is(.gallery-arrow, .gallery-dl-btn, .announcement-dialog-close) {
   width: 36px;
   height: 36px;
@@ -615,16 +595,12 @@
 }
 [data-skin="ios27"] .nl-close:hover { background: var(--ios-fill); color: var(--ios-label); }
 
-/* 补充按下反馈 */
-
-
 [data-skin="ios27"] :is(.drawer-item, .history-toggle, .download-latest, .tabs .tab, .segmented-item) {
   transition: opacity 140ms ease, background 140ms ease;
 }
 
 [data-skin="ios27"] :is(.drawer-item, .history-toggle, .download-latest, .tabs .tab, .segmented-item):active { opacity: .55; }
 
-/* 轮播点：沿用 MD3 的形变，补全过渡属性 */
 [data-skin="ios27"] .gallery-dot {
   transition:
     width 280ms cubic-bezier(.32, .72, 0, 1),
@@ -634,11 +610,8 @@
 }
 [data-skin="ios27"] .gallery-dot:active { transform: scale(1.3); }
 
-/* 会带动指示器的控件不缩放，只变暗 */
 [data-skin="ios27"] .segmented-item.u-btn:active,
 [data-skin="ios27"] .tabs .tab.u-btn:active { transform: none; }
-
-/* ---------- iOS 专属件：非 iOS 皮肤下一律硬隐藏 ---------- */
 
 html:not([data-skin="ios27"]) .ios-tabbar,
 html:not([data-skin="ios27"]) .announcement-fab,
@@ -646,11 +619,7 @@ html:not([data-skin="ios27"]) .overflow-btn,
 html:not([data-skin="ios27"]) .ios-tab-lens,
 html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 
-/* ---------- 公告：iOS 下改为胶囊外挂按钮，横条隐藏 ---------- */
-
 [data-skin="ios27"] .announcement-bar { display: none; }
-
-/* ---------- 公告按钮：胶囊内最左侧 ---------- */
 
 .announcement-fab { display: none; }
 
@@ -697,8 +666,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-theme="dark"][data-skin="ios27"] .announcement-fab.level-warning { color: #ffb340; background: rgba(255, 159, 10, .2); }
 [data-theme="dark"][data-skin="ios27"] .announcement-fab.level-important { color: #ff6961; background: rgba(255, 69, 58, .2); }
 
-/* ---------- 标题层级 ---------- */
-
 [data-skin="ios27"] .section-title {
   font-size: 32px;
   font-weight: 700;
@@ -718,8 +685,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-skin="ios27"] .hero-avatar { box-shadow: 0 10px 30px rgba(0, 0, 0, .16); }
 [data-skin="ios27"] .gallery-title { color: var(--md-on-surface-variant); }
 [data-skin="ios27"] .gallery-title .material-icons-round { color: var(--ios-tint); }
-
-/* ---------- 弹窗与提示 ---------- */
 
 [data-skin="ios27"] .disclaimer-dialog,
 [data-skin="ios27"] .announcement-dialog {
@@ -798,8 +763,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-skin="ios27"] .loading { color: var(--md-on-surface-variant); }
 [data-skin="ios27"] .spinner { border-color: var(--ios-fill); border-top-color: var(--ios-tint); }
 
-/* ---------- 抽屉：MD3 结构 + 玻璃 ---------- */
-
 [data-skin="ios27"] .drawer {
   width: 340px;
   background: rgba(var(--ios-glass-bg), .5);
@@ -844,10 +807,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-skin="ios27"] .drawer-item-icon-end { color: var(--md-outline); }
 [data-skin="ios27"] .drawer-divider { background: var(--ios-separator); }
 [data-skin="ios27"] .drawer-footer { border-top: .5px solid var(--ios-separator); background: transparent; color: var(--md-outline); }
-
-/* ============================================================
-   主题浮窗
-   ============================================================ */
 
 .theme-scrim {
   position: fixed;
@@ -904,8 +863,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
   color: var(--md-primary);
   padding: 8px 4px 10px;
 }
-
-/* ---------- MD3 SegmentedButton ---------- */
 
 .segmented {
   position: relative;
@@ -1001,8 +958,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
     transform 250ms cubic-bezier(.34, 1.32, .64, 1);
 }
 
-/* iOS 皮肤：只加玻璃与深色适配 */
-
 [data-skin="ios27"] .theme-menu {
   min-width: 264px;
   border-radius: 22px;
@@ -1030,8 +985,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-skin="ios27"] .segmented-item { color: var(--ios-label); }
 [data-skin="ios27"] .segmented-item.is-selected { color: var(--ios-label); }
 [data-skin="ios27"] .segmented-item + .segmented-item::before { background: var(--ios-separator); }
-
-/* ---------- 三点溢出菜单 ---------- */
 
 .overflow-btn { display: none; }
 
@@ -1115,10 +1068,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-skin="ios27"] .overflow-item { color: var(--ios-label); }
 [data-skin="ios27"] .overflow-item:hover { background: var(--ios-fill-2); }
 
-/* ============================================================
-   切肤扫光
-   ============================================================ */
-
 .skin-sweep {
   position: fixed;
   inset: 0;
@@ -1187,9 +1136,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
     opacity 300ms linear;
 }
 
-
-/* ---------- 主色：选中态用 primary-container 做胶囊底 ---------- */
-
 [data-skin="ios27"] .tabs:not(.ios-tabbar) .tab.active { color: var(--md-on-primary-container); }
 [data-skin="ios27"] .ios-tab.active { color: var(--md-on-primary-container); }
 [data-skin="ios27"] .ios-tab.active .ios-tab-label { color: var(--md-on-primary-container); }
@@ -1201,8 +1147,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 
 [data-skin="ios27"] .segmented-ind { background: var(--md-primary-container); }
 [data-skin="ios27"] .segmented-item.is-selected { color: var(--md-on-primary-container); }
-
-/* ---------- 按下反馈：按下快、松开回弹，覆盖一切组件自己的 transition ---------- */
 
 [data-skin="ios27"] .u-btn {
   -webkit-user-drag: none;
@@ -1235,14 +1179,11 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
     box-shadow 200ms ease;
 }
 
-/* 会带动指示器几何的两类不缩放，只变暗 */
 [data-skin="ios27"] .segmented-item.u-btn:active,
 [data-skin="ios27"] .tabs .tab.u-btn:active { transform: none; opacity: .55; }
 
-/* 组容器自带缩放，内部按钮不叠加 */
 [data-skin="ios27"] .toolbar-links > .u-btn:active { transform: none; opacity: .5; }
 
-/* 链接与图片禁止原生拖拽，避免长按卡死 */
 [data-skin="ios27"] a,
 [data-skin="ios27"] .u-btn,
 [data-skin="ios27"] img { -webkit-user-drag: none; }
@@ -1256,9 +1197,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
   .chip { justify-content: center; }
 }
 
-
-/* ---------- 按下反馈兜底 ---------- */
-
 [data-skin="ios27"] .u-btn:active {
   transform: scale(1.09) translateZ(0) !important;
   opacity: .9;
@@ -1271,9 +1209,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
   opacity: .5;
 }
 
-
-/* ---------- 主题管理器标题 ---------- */
-
 .theme-menu-heading {
   font-size: 15px;
   font-weight: 500;
@@ -1283,15 +1218,10 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 
 [data-skin="ios27"] .theme-menu-heading { color: var(--ios-label); }
 
-/* ---------- hero 标题行 ---------- */
-
 @media (max-width: 920px) {
   .hero-header { flex-wrap: wrap; }
   .hero-subtitle { flex-basis: 100%; margin-top: 6px; }
 }
-
-
-/* ---------- 工具页 / 下载页 ---------- */
 
 [data-skin="ios27"] .tool-page {
   background: rgba(var(--ios-glass-bg), .5);
@@ -1384,9 +1314,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
     0 0 0 .5px rgba(0, 0, 0, .5);
 }
 
-
-/* ---------- 抽屉打开时 tab bar 同步模糊 ---------- */
-
 [data-skin="ios27"] .drawer-backdrop.visible ~ .ios-tabbar,
 [data-skin="ios27"] .drawer-backdrop.drag ~ .ios-tabbar {
   filter: blur(var(--drawer-blur, 3px));
@@ -1394,8 +1321,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 }
 
 [data-skin="ios27"] .drawer-backdrop.drag ~ .ios-tabbar { transition: none; }
-
-/* ---------- 版本胶囊对比度 ---------- */
 
 [data-skin="ios27"] .dl-ver, [data-skin="ios27"] .epk-tool-item {
   background: rgba(120, 120, 128, .16);
@@ -1406,8 +1331,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
 }
-
-/* ---------- EPK 介绍页 ---------- */
 
 [data-skin="ios27"] .epk-warn {
   background: rgba(255, 159, 10, .16);
@@ -1427,8 +1350,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-skin="ios27"] .epk-shot { border-radius: 24px; }
 [data-skin="ios27"] .epk-block-title { color: var(--md-primary); font-size: 16px; }
 [data-skin="ios27"] .epk-block-text { color: var(--md-on-surface-variant); }
-
-/* ---------- 图片预览 ---------- */
 
 [data-skin="ios27"] .img-preview-panel {
   border-radius: 34px;
@@ -1458,8 +1379,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 }
 [data-skin="ios27"] .img-preview-close { color: var(--md-on-surface-variant); }
 
-/* ---------- EPK 面板与视频 ---------- */
-
 [data-skin="ios27"] .epk-panel-title { color: var(--ios-label); font-weight: 600; }
 [data-skin="ios27"] .epk-panel-sub { color: var(--md-on-surface-variant); }
 [data-skin="ios27"] .epk-video { border-radius: 24px; }
@@ -1478,7 +1397,6 @@ html:not([data-skin="ios27"]) .ios-seg-lens { display: none !important; }
 [data-skin="ios27"] .video-track { background: rgba(120, 120, 128, .28); }
 [data-skin="ios27"] .video-time { color: var(--md-on-surface-variant); }
 
-/* iOS：ion-range 风格滑轨 */
 [data-skin="ios27"] .epk-video-track,
 [data-skin="ios27"] .video-track {
   height: 4px;

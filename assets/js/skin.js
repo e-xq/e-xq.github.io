@@ -1,4 +1,4 @@
-/* 皮肤与主题：状态、浮窗、切肤扫光、手势 */
+
 (function () {
   'use strict';
 
@@ -16,8 +16,6 @@
   var toggle = document.getElementById('themeToggle');
   var sweepEl = document.getElementById('skinSweep');
   var menuOpen = false;
-
-  /* ---------- 应用状态 ---------- */
 
   function applySkin(next) {
     skin = next;
@@ -60,8 +58,6 @@
     group.style.setProperty('--seg-i', String(index));
   }
 
-  /* ---------- 扫光过渡 ---------- */
-
   function runSweep(apply) {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!sweepEl || reduce || sweeping) {
@@ -82,8 +78,6 @@
       sweeping = false;
     }, DUR_SWEEP);
   }
-
-  /* ---------- 浮窗 ---------- */
 
   var overflowMenu = document.getElementById('overflowMenu');
   var overflowBtn = document.getElementById('overflowBtn');
@@ -207,8 +201,6 @@
     closeOverflowMenu();
   });
 
-  /* ---------- 溢出判定 ---------- */
-
   var overflowTimer = null;
 
   function updateOverflow() {
@@ -233,8 +225,6 @@
     clearTimeout(overflowTimer);
     overflowTimer = setTimeout(updateOverflow, delay || 150);
   }
-
-  /* ---------- 公告按钮 ---------- */
 
   var annBar = document.getElementById('announcementBar');
   var annTitle = document.getElementById('announcementTitle');
@@ -270,8 +260,6 @@
 
   window.addEventListener('resize', fitAnnouncementFab);
 
-  /* ---------- 滚动态 ---------- */
-
   var scrolledState = null;
 
   function onScroll() {
@@ -284,8 +272,6 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* ---------- tab bar 同步 ---------- */
 
   var tabBar = document.getElementById('iosTabBar');
 
@@ -316,8 +302,6 @@
       railObserver.observe(item, { attributes: true, attributeFilter: ['class'] });
     });
   }
-
-  /* ---------- 启动 ---------- */
 
   var storedSkin = new URLSearchParams(location.search).get('skin') || localStorage.getItem(SKIN_KEY);
   if (storedSkin === 'ios27' || storedSkin === 'md3') skin = storedSkin;

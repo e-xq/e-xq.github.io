@@ -92,7 +92,6 @@
       padding: 0;
     }
 
-    /* 可点元素基类：所有按钮共用反馈，新增按钮只需加 .u-btn */
     .u-btn {
       display: inline-flex; align-items: center; justify-content: center;
       font-family: inherit; color: inherit;
@@ -107,7 +106,6 @@
     .u-btn:active { transform: scale(1.08); }
     .u-btn[disabled], .u-btn:disabled { pointer-events: none; opacity: .4; cursor: default; }
 
-    /* MD3 用不透明度反馈，避免缩放带动指示器 */
     [data-skin="md3"] .u-btn:active { transform: none; opacity: .62; }
     [data-skin="md3"] .tabs .tab.u-btn:active { transform: none; }
 
@@ -239,7 +237,6 @@
     }
     #GameNoticeOverlay.visible { opacity: 1; pointer-events: auto; }
 
-    /* Notice Loading Dialog */
     #NoticeLoadingOverlay {
       position: fixed; inset: 0; z-index: 9002;
       background: rgba(0,0,0,0.4);
@@ -582,7 +579,6 @@
     @media (max-width: 768px) { .bg-video { display: none; } }
     [data-theme="dark"] .bg-video { opacity: 0.04; }
 
-    /* 涟漪动效 */
     .ripple-host { position: relative; overflow: hidden; }
     .ripple-span {
       position: absolute;
@@ -692,7 +688,6 @@
     .icon-btn:hover { background: var(--md-surface-container-high); }
     .icon-btn .material-icons-round { font-size: 24px; color: var(--md-on-surface-variant); }
 
-    /* Navigation rail — MD3 pattern (mio-left-nav-rail): icon pill indicator */
     .navigation-rail {
       position: fixed; top: 64px; left: 0; bottom: 0; width: 88px;
       background: var(--md-surface-container);
@@ -898,8 +893,7 @@
       position: relative; touch-action: none;
       --tab-n: 2; --tab-i: 0; --tab-gap: 4px; --tab-pad: 4px;
     }
-    /* sliding pill — geometry copied from DeepSeek's model switcher:
-       pill is 4px wider than a tab and bleeds 2px above/below, eating half the gap */
+
     .tab-indicator {
       --tab-w: calc((100% - 2 * var(--tab-pad) - (var(--tab-n) - 1) * var(--tab-gap)) / var(--tab-n));
       position: absolute;
@@ -911,8 +905,7 @@
       pointer-events: none; z-index: 0;
       transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    /* dragging keeps the same 0.3s easing — DeepSeek does NOT kill the transition,
-       that easing is exactly what makes the pill chase the cursor smoothly */
+
     .tabs.is-dragging { cursor: grabbing; }
     .tabs.is-dragging .tab { cursor: grabbing; }
     .tab {
@@ -927,7 +920,7 @@
     .tab:hover { background: var(--md-surface-container-high); color: var(--md-on-surface); }
     .tab.active { background: transparent; color: var(--md-on-primary-container); }
     .tab.active:hover { background: transparent; }
-    /* 拖动中指针停在哪格，那格就会吃 :hover 把下面的胶囊盖住 —— 拖的时候一律不铺 */
+
     .tabs.is-dragging .tab:hover { background: transparent; color: var(--md-on-surface); }
     .tab .material-icons-round { font-size: 20px; }
 
@@ -1025,7 +1018,6 @@
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
-    /* filled = outlined geometry/motion, solid fill, no hover lift */
     .filled-button,
     .outlined-button {
       display: flex; align-items: center; gap: 6px; padding: 10px 20px;
@@ -1184,10 +1176,7 @@
 
     .fade-in { opacity: 0; transform: translateY(8px); }
     .fade-in.visible { opacity: 1; transform: translateY(0); animation: fadeSlideIn var(--md-motion-5) var(--md-ease-2) forwards; }
-  
 
-
-    /* 免责卡 */
     .warn-card {
       background: var(--md-surface-container-lowest);
       border: 0; border-radius: 22px;
@@ -1199,7 +1188,6 @@
     .warn-text strong { color: inherit; font-weight: 400; }
     [data-theme="dark"] .warn-text { color: rgba(255, 138, 128, .86); }
 
-    /* 工具页容器：依赖与下载共用一个卡片 */
     .tool-page {
       background: var(--md-surface-container-lowest);
       border: 1px solid var(--md-outline-variant);
@@ -1209,7 +1197,6 @@
     }
     .dep-block { display: flex; flex-direction: column; gap: 10px; }
 
-    /* 下载页 */
     .dl-section { display: flex; flex-direction: column; gap: 12px; }
     .dl-title { font-size: 15px; font-weight: 500; color: var(--md-on-surface); }
     .dl-body { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; }
@@ -1272,8 +1259,6 @@
     [data-theme="dark"] .dl-ver.is-latest, [data-theme="dark"] .epk-tool-item.is-latest { background: var(--md-primary-container); color: var(--md-on-primary-container); }
     [data-theme="dark"] .dl-files { background: var(--md-surface-container); border-color: rgba(145, 149, 157, .45); }
 
-
-    /* EPK 介绍页 */
     .section-note {
       display: flex; align-items: flex-start; gap: 6px;
       font-size: 13px; line-height: 1.6;
@@ -1306,8 +1291,6 @@
       text-align: center;
     }
 
-
-    /* EPK 首页展示 */
     .epk-home {
       display: grid;
       grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -1348,8 +1331,6 @@
       .epk-home { grid-template-columns: minmax(0, 1fr); }
     }
 
-
-    /* 全屏按钮 */
     .gallery-fs-btn {
       position: absolute; bottom: 12px; left: 56px; z-index: 5;
       width: 36px; height: 36px; border-radius: 50%;
@@ -1363,7 +1344,6 @@
     .gallery-fs-btn:hover { background: rgba(255, 255, 255, .18); }
     .gallery-fs-btn .material-icons-round { font-size: 20px; }
 
-    /* 图片预览弹窗 */
     .img-preview {
       position: fixed; inset: 0; z-index: 9100;
       display: flex; align-items: center; justify-content: center;
@@ -1429,8 +1409,6 @@
       user-select: none; -webkit-user-drag: none;
     }
 
-
-    /* EPK 子面板 */
     .epk-panel { display: none; }
     .epk-panel.active { display: block; animation: epkIn 280ms cubic-bezier(.2, 0, 0, 1); }
     @keyframes epkIn {
@@ -1444,7 +1422,6 @@
       margin: 0 0 20px; letter-spacing: .1px;
     }
 
-    /* 视频卡（内联播放） */
     .epk-video {
       position: relative; border-radius: 22px; overflow: hidden;
       background: var(--md-surface-container); line-height: 0;
@@ -1598,7 +1575,6 @@
     .epk-video-error .material-icons-round { font-size: 40px; color: #ff6b6b; }
     .epk-video-error-text { font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .9); }
 
-    /* EPK Tools 面板 */
     .tool-stage {
       border: 1px solid var(--md-outline-variant);
       border-radius: var(--md-sys-shape-corner-large);
@@ -1628,8 +1604,6 @@
     .tool-shot-nav .gallery-dot { background: rgba(255, 255, 255, .45); }
     .tool-shot-nav .gallery-dot.active { background: #fff; }
 
-
-    /* EPK Tools 画廊 */
     .tool-stage {
       position: relative;
       border: 0; padding: 0;
@@ -1708,7 +1682,6 @@
     .gv-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: #fff; width: 0; pointer-events: none; }
     .gv-time { font-size: 11px; color: rgba(255,255,255,.86); font-variant-numeric: tabular-nums; flex-shrink: 0; min-width: 40px; text-align: right; }
 
-    /* 深色下卡片底色提亮一档，避免文字贴底看不清 */
     [data-theme="dark"] .info-card,
     [data-theme="dark"] .dep-card,
     [data-theme="dark"] .download-card,
@@ -1722,7 +1695,6 @@
     [data-theme="dark"] .warn-text { color: #ffb4ab; }
     [data-theme="dark"] .info-icon.primary { background: rgba(255, 255, 255, .1); }
 
-    /* 视频沉浸模式 */
     .gv-exit {
       position: absolute; top: 14px; left: 14px; z-index: 4;
       width: 36px; height: 36px; border-radius: 50%;
