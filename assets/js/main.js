@@ -1,3 +1,4 @@
+const XQ_BUCKET = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
   const REPO = 'e-xq/e-xq.github.io';
   const COLOR_MAP = {
     'P': '#f06292', 'Pink': '#f06292',
@@ -222,8 +223,7 @@
     const exitBtn = wrap.querySelector('.gv-exit');
 
     cover.addEventListener('click', () => {
-      const coarse = window.matchMedia('(pointer: coarse)').matches;
-      if (coarse || window.innerWidth < 768) {
+      if (shouldOpenExternal()) {
         if (v.src) window.open(v.src, '_blank', 'noopener');
         return;
       }
@@ -472,7 +472,7 @@
   window.galleryFullscreen = () => mainGallery.fullscreen();
   window.epkGalleryFullscreen = () => epkGallery.fullscreen();
 
-  const SHOT_BASE = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/Screenshot/';
+  const SHOT_BASE = XQ_BUCKET + 'Screenshot/';
   async function initGallery() {
     try {
       const res = await fetch(SHOT_BASE + 'manifest.json');
@@ -503,8 +503,8 @@
 
   function initEpkGallery() {
     const shots = [
-      'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/assets/epk_demo/Home.jpg',
-      'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/assets/epk_demo/Tools.jpg'
+      XQ_BUCKET + 'assets/epk_demo/Home.jpg',
+      XQ_BUCKET + 'assets/epk_demo/Tools.jpg'
     ];
     const box = document.getElementById('epkGalleryContainer');
     if (!box) return;
@@ -984,7 +984,7 @@ function handleDisclaimer(accepted) {
 
 async function loadAnnouncement() {
   try {
-    const data = await fetchJSON('https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/announcement.json?t=' + Date.now());
+    const data = await fetchJSON(XQ_BUCKET + 'announcement.json?t=' + Date.now());
     const title = data.title?.trim() || '';
     const content = data.content?.trim() || '';
     if (!title && !content) {
@@ -1446,7 +1446,7 @@ function npSetContent(index, cell, noticeContent) {
 function npFixResPath(path) {
   if (!path) return path;
   path = path.trim();
-  const CDN = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/';
+  const CDN = XQ_BUCKET;
   if (path.startsWith('notice_panel_res/')) return CDN + path;
   if (path.startsWith('Res/')) return CDN + 'notice_panel_res/' + path.substring(4);
   if (path.startsWith('gui2/')) return CDN + 'notice_panel_res/' + path;
@@ -1640,8 +1640,7 @@ function applyImgTransform() {
 }
 
 function openImagePreview(src) {
-  const coarse = window.matchMedia('(pointer: coarse)').matches;
-  if (coarse || window.innerWidth < 768) {
+  if (shouldOpenExternal()) {
     window.open(src, '_blank', 'noopener');
     return;
   }
@@ -1804,8 +1803,7 @@ window.switchEpkTab = function (name) {
     const errText = root.querySelector('.epk-video-error-text');
 
     cover.addEventListener('click', async () => {
-      const coarse = window.matchMedia('(pointer: coarse)').matches;
-      if (coarse || window.innerWidth < 768) {
+      if (shouldOpenExternal()) {
         window.open(root.dataset.src, '_blank', 'noopener');
         return;
       }
@@ -1971,7 +1969,7 @@ function releaseVideoBlobs() {
 }
 
 /* ===== EPK Tools 画廊 ===== */
-const TOOL_BASE = 'https://cn-sy1.rains3.com/xq-d-bucket/xq-index-res/assets/epk_demo/Tools/';
+const TOOL_BASE = XQ_BUCKET + 'assets/epk_demo/Tools/';
 
 const toolImg = n => TOOL_BASE + n;
 const toolVid = n => ({ type: 'video', src: TOOL_BASE + n });
@@ -2033,3 +2031,11 @@ function showTool(key) {
     }
   }, true);
 })();
+
+/* 平板横屏够大时留在页面内，其余走新标签页 */
+function shouldOpenExternal() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (w > h && w >= 900) return false;
+  return window.matchMedia('(pointer: coarse)').matches || w < 768;
+}
