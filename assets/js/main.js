@@ -1547,18 +1547,38 @@ document.addEventListener('DOMContentLoaded', function() {
     dragStartScrollTop = document.getElementById('NPListViewContent').scrollTop;
     e.preventDefault();
   });
-  document.addEventListener('mousemove', function(e) {
-    if (!dragging) return;
+  function sliderDragTo(clientY) {
     var c = document.getElementById('NPListViewContent');
+    if (!c) return;
     var rect = sliderBg.getBoundingClientRect();
-    var trackHeight = rect.height;
     var scrollRange = c.scrollHeight - c.clientHeight;
     if (scrollRange <= 0) return;
-    var deltaY = e.clientY - dragStartY;
-    var ratio = trackHeight / scrollRange;
-    c.scrollTop = dragStartScrollTop + deltaY / ratio;
+    var ratio = rect.height / scrollRange;
+    c.scrollTop = dragStartScrollTop + (clientY - dragStartY) / ratio;
+  }
+
+  document.addEventListener('mousemove', function(e) {
+    if (!dragging) return;
+    sliderDragTo(e.clientY);
   });
   document.addEventListener('mouseup', function() { dragging = false; });
+
+  sliderBar.addEventListener('touchstart', function(e) {
+    if (!e.touches.length) return;
+    dragging = true;
+    dragStartY = e.touches[0].clientY;
+    dragStartScrollTop = document.getElementById('NPListViewContent').scrollTop;
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('touchmove', function(e) {
+    if (!dragging || !e.touches.length) return;
+    sliderDragTo(e.touches[0].clientY);
+    e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('touchend', function() { dragging = false; });
+  document.addEventListener('touchcancel', function() { dragging = false; });
 });
 
 function copyText(id) {

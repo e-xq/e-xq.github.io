@@ -539,6 +539,12 @@
       position: absolute; left: 21px; top: 50.3696px;
       width: 14px; height: 76px; cursor: pointer;
     }
+    #NoticeSceneWrapper .Panel_slider .slider-bar::after {
+      content: '';
+      position: absolute;
+      top: -16px; bottom: -16px; left: -12px; right: -12px;
+      background: transparent;
+    }
     #NoticeSceneWrapper .Panel_slider .slider-bar::before {
       content: '';
       position: absolute;
