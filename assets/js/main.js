@@ -1976,7 +1976,7 @@ const toolVid = n => ({ type: 'video', src: TOOL_BASE + n });
 const TOOL_ITEMS = {
   gmp: [toolImg('gmp.JPG'), toolImg('gmp1.JPG')],
   image: [toolImg('imageview.jpg')],
-  hex: [toolImg('hxe.jpg')],
+  hex: [toolImg('hex.jpg')],
   mesh: [toolImg('Mesh1.jpg'), toolVid('Mesh.mp4')],
   neox: [toolImg('T.JPG')]
 };
